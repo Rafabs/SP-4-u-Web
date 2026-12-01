@@ -1,7 +1,7 @@
 ---
 import Layout from "../layouts/Layout.astro";
 const base = (import.meta.env.BASE_URL ?? "").replace(/\/$/, "") + "/";
-const lastUpdated = "21 de Julho de 2026";
+const lastUpdated = "01 de Dezembro de 2026";
 ---
 
 <Layout title="Sampa 4u | Termos de Uso e Privacidade">
@@ -96,16 +96,23 @@ const lastUpdated = "21 de Julho de 2026";
       <article id="apis-terceiros" class="legal-block">
         <h2>3. Integrantes e Fontes de Dados Públicos</h2>
         <p>
-          O ecossistema Sampa 4u consome e exibe dados provenientes de APIs e bases públicas abertas, incluindo:
+          O ecossistema Sampa 4u consome e exibe dados provenientes de APIs oficiais, autenticadas ou abertas, e de bases públicas, incluindo:
         </p>
         <ul>
           <li><strong>SPTrans (Olho Vivo / GTFS):</strong> Posições da frota de ônibus e linhas operacionais.</li>
           <li><strong>GeoSampa / Prefeitura de SP:</strong> Malha cicloviária, pontos turísticos e divisões administrativas.</li>
-          <li><strong>ARTESP (CCM):</strong> API de monitoramento em tempo real do sistema metroferroviário (linhas concedidas e estatais da RMSP).</li>
+          <li><strong>ARTESP (CCM):</strong> API de monitoramento em tempo real das linhas metroferroviárias concedidas sob fiscalização e regulação direta da ARTESP.</li>
           <li><strong>WAQI - World's Air Pollution:</strong> Sistema de informações com índices e histórico de qualidade do ar das estações de monitoramento automáticas do Estado de São Paulo.</li>
         </ul>
         <p>
-          A utilização de cada uma das fontes respeita suas respectivas políticas de dados abertos e uso justo de API.
+          A API do CCM concentra situações operacionais publicadas pelas concessionárias; o conteúdo de cada situação é de responsabilidade da respectiva concessionária. Os dados são disponibilizados sob a licença{" "}
+          <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.pt_BR" target="_blank" rel="noopener noreferrer">
+            Creative Commons Atribuição-NãoComercial 4.0 Internacional (CC BY-NC 4.0)
+          </a>. Ao copiar, redistribuir, adaptar ou combinar esses dados, atribua a fonte como{" "}
+          <strong>“Fonte: ARTESP — Centro de Controle Multimodal”</strong> e inclua um link para o{" "}
+          <a href="https://ccm.artesp.sp.gov.br/metroferroviario/" target="_blank" rel="noopener noreferrer">Portal CCM</a>.
+          O uso comercial dos dados depende de autorização expressa e por escrito da ARTESP.
+          Essa licença se aplica aos dados do CCM; o código-fonte do Sampa 4u permanece sob licença MIT.
         </p>
       </article>
 

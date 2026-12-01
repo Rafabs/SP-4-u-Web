@@ -12,15 +12,13 @@ interface StatusLinha {
   operacao_normal: boolean;
   atualizado_ha: string;
   atualizado_em?: string;
+  verificado_em?: string;
   descricao?: string;
 }
 
-interface LinhaAPI   { codigo: string; nome: string; status: StatusLinha; }
-interface EmpresaAPI { linhas: LinhaAPI[]; }
-interface APIResponse {
-  meta?: { timestamp?: string };
-  empresas: EmpresaAPI[];
-}
+interface LinhaAPI   { codigo: string; nome: string; ativa?: boolean; status: StatusLinha | null; }
+interface EmpresaAPI { fiscalizacao_artesp?: boolean; linhas: LinhaAPI[]; }
+interface APIResponse { empresas: EmpresaAPI[]; }
 
 function codigoFromId(id: string): string {
   return String(parseInt(id.replace("L", ""), 10));
@@ -50,18 +48,44 @@ function formatPtBrDateTime(value: string): string | null {
   });
 }
 
-function createStatusUpdateLabel(timestamp?: string): string {
-  if (!timestamp) return "";
-  const formatted = formatPtBrDateTime(timestamp) ?? timestamp;
-  const ageMs = Date.now() - new Date(timestamp).getTime();
-  const staleNote = ageMs > STALE_THRESHOLD_MS ? " (Algumas informações podem estar desatualizadas)" : "";
-  return `Atualizado em ${formatted}${staleNote}`;
-}
+function sourceVerification(data: APIResponse): { label: string; isFresh: boolean } {
+  const now = Date.now();
+  let hasUnverifiedStatus = false;
+  const verificationTimes: number[] = [];
 
-function isDataFresh(timestamp?: string): boolean {
-  if (!timestamp) return false;
-  const updatedAt = new Date(timestamp).getTime();
-  return !Number.isNaN(updatedAt) && Date.now() - updatedAt <= STALE_THRESHOLD_MS;
+  data.empresas.forEach((empresa) => {
+    if (empresa.fiscalizacao_artesp === false) return;
+    empresa.linhas.forEach((linha) => {
+      if (linha.ativa === false || !linha.status) return;
+      if (!linha.status.verificado_em) {
+        hasUnverifiedStatus = true;
+        return;
+      }
+
+      const timestamp = new Date(linha.status.verificado_em).getTime();
+      if (Number.isFinite(timestamp) && timestamp <= now + 2 * 60 * 1000) {
+        verificationTimes.push(timestamp);
+      } else {
+        hasUnverifiedStatus = true;
+      }
+    });
+  });
+
+  if (verificationTimes.length === 0 || hasUnverifiedStatus) {
+    return { label: "Confirmação na fonte indisponível para algumas informações", isFresh: false };
+  }
+
+  // Usa a confirmação mais antiga para não marcar como recente um conjunto
+  // que ainda contenha alguma linha sem confirmação atual.
+  const oldestVerification = Math.min(...verificationTimes);
+  const isFresh = now - oldestVerification <= STALE_THRESHOLD_MS;
+  const formatted = formatPtBrDateTime(new Date(oldestVerification).toISOString());
+  const staleNote = isFresh ? "" : " (algumas informações podem estar desatualizadas)";
+
+  return {
+    label: `Confirmação mais antiga na fonte: ${formatted ?? "horário indisponível"}${staleNote}`,
+    isFresh,
+  };
 }
 
 function setUpdateHealth(isHealthy: boolean): void {
@@ -118,9 +142,15 @@ function openModal(linhaNome: string, status: StatusLinha): void {
   badge.textContent = status.situacao;
   badge.className   = `status-modal-badge ${cssClass(status.situacao)}`;
   desc.textContent  = status.descricao || "Nenhuma descrição adicional disponível.";
-  update.textContent = status.atualizado_em
-    ? `Atualizado em: ${formatPtBrDateTime(status.atualizado_em) ?? status.atualizado_em}`
-    : "";
+  const updateDetails = [
+    status.atualizado_em
+      ? `Situação desde: ${formatPtBrDateTime(status.atualizado_em) ?? status.atualizado_em}`
+      : "",
+    status.verificado_em
+      ? `Confirmado na fonte: ${formatPtBrDateTime(status.verificado_em) ?? status.verificado_em}`
+      : "Horário de confirmação na fonte indisponível",
+  ].filter(Boolean);
+  update.textContent = updateDetails.join("\n");
 
   overlay.classList.add("is-open");
 
@@ -166,14 +196,16 @@ function applyStatus(data: APIResponse): void {
   const statusMap  = new Map<string, StatusLinha>();
   const nomeMap    = new Map<string, string>();
 
-  data.empresas.forEach((e) =>
+  data.empresas.forEach((e) => {
+    if (e.fiscalizacao_artesp === false) return;
     e.linhas.forEach((l) => {
-      if (l.status) {
+      if (l.ativa === false) return;
+      if (l.status?.verificado_em) {
         statusMap.set(l.codigo, l.status);
         nomeMap.set(l.codigo, l.nome);
       }
-    })
-  );
+    });
+  });
 
   document.querySelectorAll<HTMLElement>("[id$='-info']:not(#dynamic-systems-info)")
     .forEach((card) => {
@@ -197,11 +229,12 @@ function applyStatus(data: APIResponse): void {
     });
 
   const ultimaAtualizacao = document.getElementById("ultima-atualizacao");
+  const verificacao = sourceVerification(data);
   if (ultimaAtualizacao) {
-    ultimaAtualizacao.textContent = createStatusUpdateLabel(data.meta?.timestamp);
+    ultimaAtualizacao.textContent = verificacao.label;
   }
 
-  setUpdateHealth(isDataFresh(data.meta?.timestamp));
+  setUpdateHealth(verificacao.isFresh);
 }
 
 async function update(): Promise<void> {

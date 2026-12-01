@@ -1,29 +1,41 @@
 import { writeFileSync, mkdirSync } from "fs";
 
-const API_URL ="https://ccm.artesp.sp.gov.br/metroferroviario/api/status";
+const API_URL = "https://ccm.artesp.sp.gov.br/metroferroviario/api/status/";
 const API_KEY = process.env.CCM_API;
 
 const OUT_PATH = "public/data/status-linhas.json";
 const MANIFEST = "public/data/status-manifest.json";
+const REQUEST_TIMEOUT_MS = 15000;
 
 try {
   console.log("[fetch-status] Buscando API ARTESP...");
 
   if (!API_KEY || !API_KEY.trim()) {
-    console.warn(
-      "[fetch-status] CCM_API não encontrada ou vazia. Pulando atualização automática. Configure o secret CCM_API no GitHub para reativar as atualizações dos status das linhas."
+    throw new Error(
+      "CCM_API não encontrada ou vazia. Configure o secret CCM_API; não será publicado o snapshot local potencialmente desatualizado."
     );
-    process.exit(0);
   }
 
   console.log("[fetch-status] CCM_API carregada:", !!API_KEY);
 
-  const res = await fetch(API_URL, {
-    headers: {
-      Authorization: `Api-Key ${API_KEY.trim()}`
-    }
-  });
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
+  let res;
+  try {
+    res = await fetch(API_URL, {
+      headers: {
+        Authorization: `Api-Key ${API_KEY.trim()}`
+      },
+      signal: controller.signal,
+    });
+  } finally {
+    clearTimeout(timeout);
+  }
+
   console.log("[fetch-status] HTTP:", res.status);
+  console.log("[fetch-status] API terms:", res.headers.get("X-API-Terms-Version") ?? "header indisponível");
+  console.log("[fetch-status] Data license:", res.headers.get("X-Data-License") ?? "header indisponível");
+  console.log("[fetch-status] Requests remaining:", res.headers.get("X-RateLimit-Remaining") ?? "header indisponível");
 
   if (!res.ok) {
     const body = await res.text();
@@ -31,16 +43,45 @@ try {
     console.error(body);
 
     if (res.status === 401 || res.status === 403) {
-      console.warn(
-        "[fetch-status] Credencial inválida/expirada. A atualização foi interrompida para evitar sobrescrever o JSON com dados antigos."
+      throw new Error(
+        "Credencial ARTESP inválida, expirada ou sem autorização. O deploy foi interrompido para não publicar o snapshot local."
       );
-      process.exit(0);
     }
 
-    throw new Error(`HTTP ${res.status}`);
+    const retryAfter = res.headers.get("Retry-After");
+    throw new Error(`HTTP ${res.status}${retryAfter ? `; Retry-After: ${retryAfter}s` : ""}`);
   }
 
-  const data = await res.json();
+  const responseData = await res.json();
+  if (!Array.isArray(responseData.empresas)) {
+    throw new Error("Resposta da API inválida: campo empresas ausente ou inválido.");
+  }
+
+  // A API agora cobre apenas empresas e linhas sob fiscalização da ARTESP.
+  // Filtra novamente antes de publicar para não redistribuir dados fora desse escopo.
+  const empresas = responseData.empresas
+    .filter((empresa) => empresa.fiscalizacao_artesp === true)
+    .map((empresa) => ({
+      ...empresa,
+      linhas: Array.isArray(empresa.linhas)
+        ? empresa.linhas.filter((linha) => linha.ativa !== false)
+        : [],
+    }))
+    .filter((empresa) => empresa.linhas.length > 0);
+
+  if (empresas.length === 0) {
+    throw new Error("A resposta não contém linhas ativas sob fiscalização da ARTESP.");
+  }
+
+  const data = {
+    ...responseData,
+    meta: {
+      ...responseData.meta,
+      total_empresas: empresas.length,
+      total_linhas: empresas.reduce((total, empresa) => total + empresa.linhas.length, 0),
+    },
+    empresas,
+  };
 
   mkdirSync("public/data", { recursive: true });
 

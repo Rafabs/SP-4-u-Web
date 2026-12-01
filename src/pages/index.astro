@@ -124,7 +124,7 @@ const base = (import.meta.env.BASE_URL ?? "").replace(/\/$/, "") + "/";
     >
       <h2>CCM | Centro de Controle Multimodal</h2>
       <p>
-        Os status operacionais exibidos acima são extraídos da API pública do
+        Os status operacionais exibidos acima são obtidos pela API autenticada do
         <strong>Centro de Controle Multimodal (CCM)</strong> da ARTESP, disponível
         em <br>
         <a
@@ -133,9 +133,20 @@ const base = (import.meta.env.BASE_URL ?? "").replace(/\/$/, "") + "/";
           rel="noopener noreferrer"
         >
           ccm.artesp.sp.gov.br
-        </a>. Os dados são coletados automaticamente a cada 10 minutos via
-        GitHub Actions e cobrem todas as linhas do sistema metroferroviário
-        paulista — incluindo Metrô, CPTM e Concessionárias.
+        </a>. Os dados são coletados automaticamente via GitHub Actions e
+        abrangem as linhas metroferroviárias concedidas sob fiscalização e
+        regulação direta da ARTESP. Não incluem linhas operadas diretamente
+        por empresas públicas estaduais, como Metrô e CPTM.
+        A API concentra situações publicadas pelas concessionárias; o conteúdo
+        de cada situação é de responsabilidade da respectiva concessionária.
+      </p>
+      <p>
+        <strong>Fonte: ARTESP — Centro de Controle Multimodal.</strong>{" "}
+        <a href="https://ccm.artesp.sp.gov.br/metroferroviario/" target="_blank" rel="noopener noreferrer">Portal CCM</a>.
+        Dados sob a licença{" "}
+        <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.pt_BR" target="_blank" rel="noopener noreferrer">
+          Creative Commons Atribuição-NãoComercial 4.0 Internacional (CC BY-NC 4.0)
+        </a>. O uso comercial dos dados depende de autorização expressa e por escrito da ARTESP.
       </p>
     </div>
   </section>

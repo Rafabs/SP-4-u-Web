@@ -1011,6 +1011,7 @@ footer {
     color: var(--text-secondary);
     text-align: right;
     display: block;
+    white-space: pre-line;
     border-top: 1px solid var(--border-color);
     padding-top: 12px;
 }

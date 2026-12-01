@@ -17,9 +17,9 @@ const base = (import.meta.env.BASE_URL ?? "").replace(/\/$/, "") + "/";
   <section class="fontes-container">
     <div class="intro-text">
       <p>
-        O <strong>Sampa 4u</strong> preza pela precisão das informações. Todos os dados exibidos 
-        dos de APIs oficiais ou bases públicas governamentais, garantindo que o usuário 
-        tenha acesso ao status real da mobilidade paulista.
+        O <strong>Sampa 4u</strong> reúne informações de APIs oficiais e bases públicas.
+        Os dados refletem o conteúdo e o momento da consulta às fontes e podem ser
+        corrigidos, complementados ou ficar indisponíveis.
       </p>
     </div>
 
@@ -31,6 +31,17 @@ const base = (import.meta.env.BASE_URL ?? "").replace(/\/$/, "") + "/";
             <h3>{fonte.nome}</h3>
           </div>
           <p>{fonte.descricao}</p>
+          {fonte.nome === "CCM ARTESP" && (
+            <p class="fonte-licenca">
+              Fonte: ARTESP — Centro de Controle Multimodal. Dados sob licença{" "}
+              <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.pt_BR" target="_blank" rel="noopener noreferrer">
+                CC BY-NC 4.0
+              </a>. Ao redistribuir ou adaptar, mantenha esta atribuição e um link para o{" "}
+              <a href="https://ccm.artesp.sp.gov.br/metroferroviario/" target="_blank" rel="noopener noreferrer">
+                Portal CCM
+              </a>. O uso comercial dos dados depende de autorização expressa e por escrito da ARTESP.
+            </p>
+          )}
           <div class="fonte-meta">
             <span class="tipo-badge">{fonte.tipo}</span>
             <a href={fonte.url} target="_blank" rel="noopener noreferrer" class="btn-link">
