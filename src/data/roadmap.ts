@@ -53,7 +53,8 @@ const roadmapData: Roadmap = {
     },
   ],
   historico: [
-    { data: "01/12/2026", versao: "v26.11.3", descricao: "chore(gtfs): atualiza dataset estático da SPTrans e de histórico de ocorrências" },
+    { data: "04/12/2026", versao: "v26.12.4", descricao: "chore(gtfs): atualiza dataset estático da SPTrans" },
+    { data: "01/12/2026", versao: "v26.12.3", descricao: "chore(gtfs): atualiza dataset estático da SPTrans e de histórico de ocorrências" },
     { data: "01/12/2026", versao: "v26.12.2", descricao: "fix(status): restringe dados às linhas ARTESP e usa verificado_em para atualidade" },
     { data: "01/12/2026", versao: "v26.12.1", descricao: "docs(legal): informa atribuição ARTESP e licença CC BY-NC 4.0" },
     { data: "28/11/2026", versao: "v26.11.9", descricao: "chore(gtfs): atualiza dataset estático da SPTrans" },
