@@ -53,6 +53,7 @@ const roadmapData: Roadmap = {
     },
   ],
   historico: [
+    { data: "10/12/2026", versao: "v26.12.7", descricao: "chore(gtfs): atualiza dataset estático da SPTrans" },
     { data: "08/12/2026", versao: "v26.12.6", descricao: "chore(gtfs): atualiza dataset estático da SPTrans" },
     { data: "05/12/2026", versao: "v26.12.5", descricao: "style(branding): correção da página detalhes" },
     { data: "04/12/2026", versao: "v26.12.4", descricao: "chore(gtfs): atualiza dataset estático da SPTrans" },
