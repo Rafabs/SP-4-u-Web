@@ -157,8 +157,9 @@ export function initHeroVersion(): void {
 }
 
 export const LINE_COLORS = [
-  "#0455A1", "#007E5E", "#EE372F", "#FFF000", "#9B3894", "#CA016B", 
-  "#97A098", "#01A9A7", "#049FC3", "#F68368", "#133C8D", "#00B352", "#C0C0C0"
+  "#D48500", "#C0C0C0", "#00B352", "#133C8D", "#F68368", "#049FC3", "#01A9A7", "#97A098",
+  "#CA016B" , "#FF6600", "#9B3894", "#FFF000", "#EE372F", "#007E5E", "#0455A1"
+  
 ];
 
 export function initHeroLines(canvasId = "lines-canvas"): void {

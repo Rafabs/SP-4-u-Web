@@ -9,7 +9,31 @@ export interface GTFSHistoryEntry {
 }
 
 // DADOS
-export const historyData_ARTESP: GTFSHistoryEntry[] = [      
+export const historyData_ARTESP: GTFSHistoryEntry[] = [     
+  {
+    data: "18/12/2026",
+    tipo: "❌ Remoção",
+    linha: "082DV1",
+    cor: "E8000F",
+    rota: "PIRAPORA DO BOM JESUS (JARDIM BOM JESUS) - OSASCO (VILA YARA)",
+    recente: true,
+  },  
+  {
+    data: "18/12/2026",
+    tipo: "🆕 Inclusão",
+    linha: "418EX1",
+    cor: "E8000F",
+    rota: "PIRAPORA DO BOM JESUS (JARDIM BOM JESUS) - SANTANA DE PARNAIBA (CENTRO)",
+    recente: true,
+  },    
+  {
+    data: "18/12/2026",
+    tipo: "🆕 Inclusão",
+    linha: "246EX2",
+    cor: "E8000F",
+    rota: "BARUERI (CENTRO) - SANTANA DE PARNAIBA (CENTRO)",
+    recente: true,
+  },  
   {
     data: "17/10/2026",
     tipo: "❌ Remoção",

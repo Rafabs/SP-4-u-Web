@@ -8,6 +8,12 @@ document.addEventListener('DOMContentLoaded', () => {
         return;
     }
 
+    const themeIcon = themeBtn.querySelector('.material-symbols-outlined');
+
+    if (!themeIcon) {
+        throw new Error('Ícone do botão de tema não encontrado.');
+    }
+
     const getSavedTheme = () => {
         try {
             return localStorage.getItem(storageKey);
@@ -28,7 +34,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const isLight = theme === 'light';
 
         body.classList.toggle('light-mode', isLight);
-        themeBtn.textContent = isLight ? '🌙' : '☀️';
+        themeIcon.textContent = isLight ? 'dark_mode' : 'light_mode';
         themeBtn.setAttribute('aria-label', isLight ? 'Ativar tema escuro' : 'Ativar tema claro');
         themeBtn.setAttribute('title', isLight ? 'Ativar tema escuro' : 'Ativar tema claro');
 

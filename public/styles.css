@@ -37,6 +37,7 @@ body.light-mode {
     --border-color: #dcdcdc;
     --code-color: #bbbbbb;
     --p-color: #272727;
+    --hr-gradient: linear-gradient(90deg, transparent, #dcdcdc, transparent);
 }
 
 /* ==========================================================================
@@ -1331,4 +1332,58 @@ a:hover .inline-icon {
     display: flex;
     align-items: center;
     gap: 4px;
+}
+
+/* Mantém os controles globais sincronizados mesmo com estilos de página posteriores. */
+body.light-mode .theme-toggle,
+body.light-mode #backToTop {
+    background: var(--bg-card) !important;
+    color: var(--text-primary) !important;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.16);
+}
+
+body.light-mode #backToTop .material-symbols-outlined {
+    color: inherit;
+}
+
+body.light-mode header {
+    border-bottom-color: var(--border-color);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+}
+
+body.light-mode .nav-menu {
+    background-color: var(--bg-card) !important;
+}
+
+body.light-mode .nav-menu a .material-symbols-outlined,
+body.light-mode .nav-menu a span {
+    color: var(--text-primary) !important;
+}
+
+body.light-mode .menu-toggle span {
+    background-color: var(--text-primary) !important;
+}
+
+body.light-mode .btn-hero-ghost,
+body.light-mode .history-button.secondary,
+body.light-mode .btn-back {
+    color: var(--text-primary) !important;
+}
+
+body.light-mode .btn-hero-ghost:hover,
+body.light-mode .history-button.secondary:hover {
+    color: var(--text-primary) !important;
+    border-color: var(--border-color);
+}
+
+body.light-mode .btn-hero-primary,
+body.light-mode .history-button.primary {
+    color: #fff !important;
+}
+
+body.light-mode .btn-home,
+body.light-mode .btn-map,
+body.light-mode .btn-link {
+    color: var(--text-primary);
 }

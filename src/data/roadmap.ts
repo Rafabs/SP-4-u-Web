@@ -28,7 +28,6 @@ const roadmapData: Roadmap = {
     {
       categoria: "🔧 Refatoração e Estrutura",
       itens: [
-        { label: "Desenvolver Design System e disponibilizar no projeto", status: "EM DESENVOLVIMENTO", checked: false },
         { label: "Adotar Next.js durante melhoria de mapas no Vercel", checked: false },
         { label: "Desenvolver app Android - SP4U.apk", status: "EM DESENVOLVIMENTO", checked: false },
         { label: "Verificar rules de políticas no Git Pages https://github.com/Rafabs/SP-4-u-Web/settings/actions/rules até 02/12", status: "EM DESENVOLVIMENTO", checked: false },
@@ -53,6 +52,7 @@ const roadmapData: Roadmap = {
     },
   ],
   historico: [
+    { data: "18/12/2026", versao: "v26.12.9", descricao: "feat: Design System; chore(gtfs): atualiza dataset estático da SPTransinclui ARTESP e " },
     { data: "15/12/2026", versao: "v26.12.8", descricao: "chore(gtfs): atualiza dataset estático da SPTrans" },
     { data: "10/12/2026", versao: "v26.12.7", descricao: "chore(gtfs): atualiza dataset estático da SPTrans" },
     { data: "08/12/2026", versao: "v26.12.6", descricao: "chore(gtfs): atualiza dataset estático da SPTrans" },

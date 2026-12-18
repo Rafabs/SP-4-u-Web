@@ -1,0 +1,953 @@
+---
+import Layout from "../layouts/Layout.astro";
+
+const base = import.meta.env.BASE_URL;
+
+const colorGroups = [
+  {
+    title: "Identidade e superfícies",
+    tokens: [
+      { name: "background-dark", label: "Preto Sampa", value: "#121212", role: "Fundo principal" },
+      { name: "surface-dark", label: "Grafite de Superfície", value: "#1e1e1e", role: "Cards e painéis" },
+      { name: "header-red", label: "Vermelho Institucional Escuro", value: "#2d0000", role: "Cabeçalho" },
+      { name: "metropolitan-red", label: "Vermelho Metropolitano", value: "#d40000", role: "Marca e destaque" },
+      { name: "text-primary-dark", label: "Texto Claro", value: "#e0e0e0", role: "Texto principal no tema escuro" },
+      { name: "text-secondary", label: "Cinza Secundário", value: "#a0a0a0", role: "Texto de apoio" },
+      { name: "border-dark", label: "Cinza Técnico", value: "#333333", role: "Divisórias no tema escuro" },
+      { name: "code-dark", label: "Fundo de Código", value: "#3d3d3d", role: "Blocos de código" },
+    ],
+  },
+  {
+    title: "Tema claro",
+    tokens: [
+      { name: "background-light", label: "Fundo Claro", value: "#f0f2f5", role: "Fundo principal" },
+      { name: "surface-light", label: "Superfície Clara", value: "#ffffff", role: "Cards e painéis" },
+      { name: "text-primary-light", label: "Texto Escuro", value: "#1a1a1a", role: "Texto principal" },
+      { name: "text-secondary-light", label: "Texto Secundário", value: "#4a4a4a", role: "Texto de apoio" },
+      { name: "border-light", label: "Divisória Clara", value: "#dcdcdc", role: "Bordas e divisórias" },
+    ],
+  },
+  {
+    title: "Estados operacionais",
+    tokens: [
+      { name: "status-blue", label: "Fundo Informativo", value: "#000655", role: "Estado informativo" },
+      { name: "status-blue-text", label: "Texto Informativo", value: "#00a6ff", role: "Estado informativo" },
+      { name: "status-yellow", label: "Fundo de Atenção", value: "#554800", role: "Atenção operacional" },
+      { name: "status-yellow-text", label: "Texto de Atenção", value: "#ffd900", role: "Atenção operacional" },
+      { name: "status-green", label: "Fundo Normal", value: "#00550e", role: "Operação normal" },
+      { name: "status-green-text", label: "Texto Normal", value: "#32e622", role: "Operação normal" },
+      { name: "status-red", label: "Fundo Interrompido", value: "#550000", role: "Operação interrompida" },
+      { name: "status-red-text", label: "Texto Interrompido", value: "#ff0000", role: "Operação interrompida" },
+      { name: "status-gray", label: "Fundo Indisponível", value: "#000000", role: "Estado indisponível" },
+      { name: "status-gray-text", label: "Texto Indisponível", value: "#ffffff", role: "Estado indisponível" },
+    ],
+  },
+];
+
+const typeTokens = [
+  { name: "Display", family: "Segoe UI, Roboto, Helvetica, Arial, sans-serif", size: "clamp(3rem, 5vw, 5.8rem)", weight: "800", lineHeight: "1", use: "Títulos principais" },
+  { name: "Headline", family: "Segoe UI, Roboto, Helvetica, Arial, sans-serif", size: "2rem", weight: "700", lineHeight: "1.2", use: "Títulos de seção" },
+  { name: "Body", family: "Segoe UI, Roboto, Helvetica, Arial, sans-serif", size: "1rem", weight: "400", lineHeight: "1.6", use: "Texto funcional e descrições" },
+  { name: "Label", family: "Courier New, monospace", size: "0.75rem", weight: "500", lineHeight: "1.2", use: "Rótulos técnicos e metadados" },
+];
+
+const spacingTokens = [
+  { name: "xs", value: "8px" },
+  { name: "sm", value: "10px" },
+  { name: "md", value: "15px" },
+  { name: "lg", value: "20px" },
+  { name: "xl", value: "40px" },
+];
+
+const radiusTokens = [
+  { name: "compact", value: "2px" },
+  { name: "sm", value: "4px" },
+  { name: "md", value: "8px" },
+  { name: "card", value: "15px" },
+  { name: "pill", value: "50%" },
+];
+---
+
+<Layout title="Sampa 4u | Design System">
+  <main class="ds-page">
+    <aside class="ds-index" aria-label="Índice do Design System">
+      <p class="ds-index-title">Nesta página</p>
+      <nav>
+        <a id="ds-primary-action" href="#cores">Cores e estados</a>
+        <a href="#tipografia">Tipografia</a>
+        <a href="#espacamento">Espaçamento e formas</a>
+        <a href="#componentes">Componentes</a>
+        <a href="#temas">Temas</a>
+        <a href="#acessibilidade">Acessibilidade</a>
+      </nav>
+    </aside>
+
+    <div class="ds-content">
+      <header class="ds-intro">
+        <h1 id="ds-title">Design System</h1>
+        <p>
+          Uma referência prática para construir interfaces consistentes no Sampa 4u.
+          Consulte os tokens, compare exemplos e copie os valores direto para o código.
+        </p>
+        <span id="copy-feedback" class="copy-feedback" role="status" aria-live="polite"></span>
+      </header>
+
+      <section class="ds-section" id="cores" aria-labelledby="cores-title">
+        <div class="section-heading">
+          <div>
+            <h2 id="cores-title">Cores e estados</h2>
+            <p>As amostras mostram cada token em seu papel; estados operacionais nunca são decorativos.</p>
+          </div>
+        </div>
+
+        {colorGroups.map((group) => (
+          <div class="token-group">
+            <h3>{group.title}</h3>
+            <div class="token-list">
+              {group.tokens.map((token) => (
+                <article class="token-row">
+                  <span class="color-sample" style={`--sample-color: ${token.value}`} aria-hidden="true"></span>
+                  <div class="token-name">
+                    <strong>{token.label}</strong>
+                    <code>{token.name}</code>
+                  </div>
+                  <span class="token-role">{token.role}</span>
+                  <button
+                    class="copy-token"
+                    type="button"
+                    data-copy-value={token.value}
+                    aria-label={`Copiar ${token.name}, valor ${token.value}`}
+                  >
+                    <span class="material-symbols-outlined" aria-hidden="true">content_copy</span>
+                    <code>{token.value}</code>
+                  </button>
+                </article>
+              ))}
+            </div>
+          </div>
+        ))}
+      </section>
+
+      <section class="ds-section" id="tipografia" aria-labelledby="tipografia-title">
+        <div class="section-heading">
+          <div>
+            <h2 id="tipografia-title">Tipografia</h2>
+            <p>Uma hierarquia utilitária mantém a leitura em primeiro plano; a fonte mono fica nos rótulos.</p>
+          </div>
+        </div>
+        <div class="type-specimens">
+          {typeTokens.map((token) => (
+            <article class="type-row">
+              <div class="type-sample">
+                <span class="type-name">{token.name}</span>
+                <strong class={`type-example type-${token.name.toLowerCase()}`}>Mobilidade em tempo real</strong>
+              </div>
+              <dl class="type-details">
+                <div><dt>Família</dt><dd>{token.family}</dd></div>
+                <div><dt>Tamanho</dt><dd>{token.size}</dd></div>
+                <div><dt>Peso / entrelinha</dt><dd>{token.weight} / {token.lineHeight}</dd></div>
+                <div><dt>Uso</dt><dd>{token.use}</dd></div>
+              </dl>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section class="ds-section" id="espacamento" aria-labelledby="espacamento-title">
+        <div class="section-heading">
+          <div>
+            <h2 id="espacamento-title">Espaçamento e formas</h2>
+            <p>Passos compactos organizam controles e dados; o espaço maior separa regiões de conteúdo.</p>
+          </div>
+        </div>
+        <div class="scale-columns">
+          <div>
+            <h3>Escala de espaçamento</h3>
+            <div class="spacing-list">
+              {spacingTokens.map((token) => (
+                <div class="scale-row">
+                  <code>{token.name}</code>
+                  <span class="spacing-bar" style={`--measure: ${token.value}`}></span>
+                  <button class="copy-token" type="button" data-copy-value={token.value} aria-label={`Copiar espaçamento ${token.name}, ${token.value}`}>
+                    <span class="material-symbols-outlined" aria-hidden="true">content_copy</span>
+                    <code>{token.value}</code>
+                  </button>
+                </div>
+              ))}
+            </div>
+          </div>
+          <div>
+            <h3>Raios de borda</h3>
+            <div class="radius-list">
+              {radiusTokens.map((token) => (
+                <div class="radius-row">
+                  <span class="radius-sample" style={`--radius: ${token.value}`} aria-hidden="true"></span>
+                  <code>{token.name}</code>
+                  <button class="copy-token" type="button" data-copy-value={token.value} aria-label={`Copiar raio ${token.name}, ${token.value}`}>
+                    <span class="material-symbols-outlined" aria-hidden="true">content_copy</span>
+                    <code>{token.value}</code>
+                  </button>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="ds-section" id="componentes" aria-labelledby="componentes-title">
+        <div class="section-heading">
+          <div>
+            <h2 id="componentes-title">Componentes</h2>
+            <p>Exemplos reais de ações, informação e navegação. O rótulo técnico não substitui o texto funcional.</p>
+          </div>
+        </div>
+        <div class="component-specimens">
+          <article class="component-example">
+            <h3>Botões</h3>
+            <p>Ação primária e alternativa com contorno.</p>
+            <div class="button-row">
+              <a class="ds-button ds-button-primary" href={`${base}mapa`}>Explorar mapa</a>
+              <a class="ds-button ds-button-ghost" href="#cores">Ver tokens</a>
+            </div>
+          </article>
+          <article class="component-example">
+            <h3>Card informativo</h3>
+            <p class="component-label">EXEMPLO ESTÁTICO</p>
+            <div class="info-example">
+              <strong>Linha demonstrativa</strong>
+              <span class="status-tag"><span aria-hidden="true"></span>Exemplo: operação normal</span>
+            </div>
+          </article>
+          <article class="component-example">
+            <h3>Navegação</h3>
+            <p>Ícone e rótulo mantêm contexto juntos.</p>
+            <nav class="sample-nav" aria-label="Exemplo de navegação">
+              <a href={`${base}mapa`}><span class="material-symbols-outlined" aria-hidden="true">map</span><span>Mapa</span></a>
+              <a href={`${base}gtfs`}><span class="material-symbols-outlined" aria-hidden="true">schedule</span><span>Horários</span></a>
+              <a href={`${base}qualidade_ar`}><span class="material-symbols-outlined" aria-hidden="true">air</span><span>Qualidade do ar</span></a>
+            </nav>
+          </article>
+        </div>
+      </section>
+
+      <section class="ds-section" id="temas" aria-labelledby="temas-title">
+        <div class="section-heading">
+          <div>
+            <h2 id="temas-title">Exemplos em claro e escuro</h2>
+            <p>Os mesmos componentes preservam contraste e hierarquia nos dois temas.</p>
+          </div>
+        </div>
+        <div class="theme-examples">
+          <article class="theme-preview theme-preview-dark" aria-label="Exemplo no tema escuro">
+            <div class="preview-heading"><span>TEMA ESCURO</span><span class="preview-dot"></span></div>
+            <h3>Mobilidade de São Paulo</h3>
+            <p>Consulte linhas, horários e informações operacionais.</p>
+            <a href={`${base}mapa`}>Explorar mapa</a>
+          </article>
+          <article class="theme-preview theme-preview-light" aria-label="Exemplo no tema claro">
+            <div class="preview-heading"><span>TEMA CLARO</span><span class="preview-dot"></span></div>
+            <h3>Mobilidade de São Paulo</h3>
+            <p>Consulte linhas, horários e informações operacionais.</p>
+            <a href={`${base}mapa`}>Explorar mapa</a>
+          </article>
+        </div>
+      </section>
+
+      <section class="ds-section" id="acessibilidade" aria-labelledby="acessibilidade-title">
+        <div class="section-heading">
+          <div>
+            <h2 id="acessibilidade-title">Acessibilidade e uso</h2>
+            <p>Regras práticas para manter cada informação legível e cada ação alcançável.</p>
+          </div>
+        </div>
+        <ul class="accessibility-list">
+          <li><strong>Contraste:</strong> texto comum deve atingir 4,5:1; texto grande, 3:1.</li>
+          <li><strong>Estados:</strong> não comunique operação apenas pela cor; inclua rótulo ou ícone com significado.</li>
+          <li><strong>Teclado:</strong> mantenha a ordem de foco e um indicador visível em links e controles.</li>
+          <li><strong>Leitura:</strong> use fonte mono só para rótulos, valores e dados compactos.</li>
+          <li><strong>Movimento:</strong> respeite a preferência por movimento reduzido.</li>
+          <li><strong>Cor:</strong> reserve as cores semânticas para estados operacionais reais.</li>
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <style>
+    .ds-page {
+      display: grid;
+      grid-template-columns: 220px minmax(0, 1fr);
+      gap: clamp(32px, 5vw, 72px);
+      width: min(1240px, calc(100% - 48px));
+      margin: 0 auto;
+      padding: 56px 0 96px;
+    }
+
+    .ds-index {
+      position: sticky;
+      top: 24px;
+      align-self: start;
+      min-width: 0;
+      padding-top: 12px;
+    }
+
+    .ds-index-title,
+    .type-name,
+    .token-role,
+    .component-label,
+    .preview-heading {
+      color: var(--text-secondary);
+      font: 500 0.72rem/1.4 "Courier New", monospace;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .ds-index-title {
+      margin: 0 0 12px;
+    }
+
+    .ds-index nav {
+      display: grid;
+      gap: 2px;
+    }
+
+    .ds-index a {
+      padding: 9px 10px;
+      border-radius: 2px;
+      color: var(--text-primary);
+      font-size: 0.88rem;
+      text-decoration: none;
+    }
+
+    .ds-index a:hover,
+    .ds-index a:focus-visible {
+      background: var(--bg-card);
+      color: var(--text-primary);
+    }
+
+    .ds-content {
+      min-width: 0;
+    }
+
+    .ds-intro {
+      display: block;
+      z-index: auto;
+      padding: 0 0 30px;
+      border: 0;
+      border-bottom: 1px solid var(--border-color);
+      background: transparent;
+      box-shadow: none;
+    }
+
+    .ds-intro h1 {
+      margin: 0 0 12px;
+      color: var(--text-primary);
+      font-size: clamp(2.5rem, 5vw, 4.2rem);
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 1.04;
+    }
+
+    .ds-intro > p {
+      max-width: 68ch;
+      margin: 0;
+      color: var(--text-secondary);
+      font-size: 1.05rem;
+      line-height: 1.65;
+    }
+
+    .copy-feedback {
+      display: block;
+      min-height: 1.5em;
+      margin-top: 10px;
+      color: var(--text-secondary);
+      font-size: 0.84rem;
+    }
+
+    .ds-section {
+      max-width: none;
+      margin: 0;
+      padding: 38px 0 0;
+      scroll-margin-top: 24px;
+    }
+
+    .section-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 24px;
+      margin-bottom: 22px;
+    }
+
+    .section-heading h2 {
+      margin: 0 0 6px;
+      color: var(--text-primary);
+      font-size: 1.55rem;
+      letter-spacing: -0.02em;
+    }
+
+    .section-heading p {
+      max-width: 68ch;
+      margin: 0;
+      color: var(--text-secondary);
+      font-size: 0.92rem;
+    }
+
+    .token-group + .token-group {
+      margin-top: 26px;
+    }
+
+    .token-group h3,
+    .scale-columns h3,
+    .component-example h3 {
+      margin: 0 0 10px;
+      color: var(--text-primary);
+      font-size: 0.98rem;
+      font-weight: 650;
+    }
+
+    .token-list {
+      border-top: 1px solid var(--border-color);
+    }
+
+    .token-row {
+      display: grid;
+      grid-template-columns: 36px minmax(150px, 1fr) minmax(130px, 0.9fr) auto;
+      align-items: center;
+      gap: 14px;
+      min-height: 59px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .color-sample {
+      width: 28px;
+      height: 28px;
+      border: 1px solid color-mix(in srgb, var(--text-primary) 22%, transparent);
+      border-radius: 2px;
+      background: var(--sample-color);
+    }
+
+    .token-name strong,
+    .token-name code {
+      display: block;
+    }
+
+    .token-name strong {
+      color: var(--text-primary);
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .token-name code,
+    .token-role,
+    .copy-token code,
+    .scale-row > code,
+    .radius-row > code {
+      color: var(--text-secondary);
+      font: 0.74rem/1.4 "Courier New", monospace;
+    }
+
+    .token-role {
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    .copy-token {
+      display: inline-flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 6px;
+      min-height: 36px;
+      padding: 5px 8px;
+      border: 1px solid transparent;
+      border-radius: 2px;
+      background: transparent;
+      color: var(--text-secondary);
+      cursor: pointer;
+    }
+
+    .copy-token:hover {
+      border-color: var(--border-color);
+      color: var(--text-primary);
+    }
+
+    .copy-token .material-symbols-outlined {
+      font-size: 17px;
+    }
+
+    .copy-token:focus-visible,
+    .ds-page a:focus-visible,
+    .ds-button:focus-visible,
+    .theme-preview a:focus-visible {
+      outline: 2px solid var(--accent-red);
+      outline-offset: 3px;
+    }
+
+    .type-specimens {
+      border-top: 1px solid var(--border-color);
+    }
+
+    .type-row {
+      display: grid;
+      grid-template-columns: minmax(220px, 0.8fr) minmax(0, 1.5fr);
+      gap: 28px;
+      padding: 19px 0;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .type-sample {
+      display: grid;
+      gap: 9px;
+      align-content: start;
+    }
+
+    .type-example {
+      color: var(--text-primary);
+    }
+
+    .type-display {
+      font-size: 1.8rem;
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    .type-headline {
+      font-size: 1.35rem;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .type-body {
+      font-size: 1rem;
+      font-weight: 400;
+      line-height: 1.6;
+    }
+
+    .type-label {
+      font: 500 0.75rem/1.2 "Courier New", monospace;
+      letter-spacing: 0.08em;
+    }
+
+    .type-details {
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr 0.9fr 1.2fr;
+      gap: 12px;
+      margin: 0;
+    }
+
+    .type-details dt {
+      margin-bottom: 4px;
+      color: var(--text-secondary);
+      font: 500 0.66rem/1.4 "Courier New", monospace;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .type-details dd {
+      margin: 0;
+      color: var(--text-primary);
+      font-size: 0.78rem;
+      overflow-wrap: anywhere;
+    }
+
+    .scale-columns {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 40px;
+    }
+
+    .spacing-list,
+    .radius-list {
+      border-top: 1px solid var(--border-color);
+    }
+
+    .scale-row,
+    .radius-row {
+      display: grid;
+      grid-template-columns: 45px minmax(0, 1fr) 74px;
+      align-items: center;
+      gap: 12px;
+      min-height: 45px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .spacing-bar {
+      display: block;
+      width: min(var(--measure), 100%);
+      height: 8px;
+      background: var(--accent-red);
+    }
+
+    .radius-sample {
+      display: block;
+      width: 30px;
+      height: 24px;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      background: var(--bg-card);
+    }
+
+    .scale-row .copy-token,
+    .radius-row .copy-token {
+      padding-right: 0;
+    }
+
+    .component-specimens {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      border-top: 1px solid var(--border-color);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .component-example {
+      min-width: 0;
+      padding: 20px 18px 22px;
+    }
+
+    .component-example + .component-example {
+      border-left: 1px solid var(--border-color);
+    }
+
+    .component-example > p:not(.component-label) {
+      min-height: 2.8em;
+      margin: 0 0 17px;
+      color: var(--text-secondary);
+      font-size: 0.82rem;
+    }
+
+    .component-label {
+      margin: 17px 0 8px;
+      font-size: 0.67rem;
+    }
+
+    .button-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+    }
+
+    .ds-button,
+    .theme-preview a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 40px;
+      padding: 9px 13px;
+      border: 1px solid transparent;
+      border-radius: 2px;
+      font: 500 0.7rem/1.3 "Courier New", monospace;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+    }
+
+    .ds-button-primary {
+      background: var(--success-color);
+      color: #121212;
+    }
+
+    .ds-button-primary:hover {
+      opacity: 0.85;
+    }
+
+    .ds-button-ghost {
+      border-color: var(--border-color);
+      background: transparent;
+      color: var(--text-primary);
+    }
+
+    .ds-button-ghost:hover {
+      border-color: var(--text-secondary);
+    }
+
+    .info-example {
+      display: grid;
+      gap: 13px;
+      padding: 14px;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      background: var(--bg-card);
+    }
+
+    .info-example > strong {
+      font-size: 0.88rem;
+    }
+
+    .status-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      width: fit-content;
+      padding: 5px 8px;
+      border-radius: 4px;
+      background: #00550e;
+      color: #32e622;
+      font: 500 0.68rem/1.3 "Courier New", monospace;
+    }
+
+    .status-tag span,
+    .preview-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    .sample-nav {
+      display: flex;
+      align-items: start;
+      gap: 15px;
+    }
+
+    .sample-nav a {
+      display: grid;
+      justify-items: center;
+      gap: 5px;
+      max-width: 74px;
+      color: var(--text-secondary);
+      font-size: 0.65rem;
+      line-height: 1.25;
+      text-align: center;
+    }
+
+    .sample-nav a:hover {
+      color: var(--text-primary);
+    }
+
+    .sample-nav .material-symbols-outlined {
+      font-size: 22px;
+    }
+
+    .theme-examples {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .theme-preview {
+      padding: 20px;
+      border: 1px solid;
+      border-radius: 8px;
+    }
+
+    .theme-preview-dark {
+      border-color: #333333;
+      background: #121212;
+      color: #e0e0e0;
+    }
+
+    .theme-preview-light {
+      border-color: #dcdcdc;
+      background: #f0f2f5;
+      color: #1a1a1a;
+    }
+
+    .preview-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+      color: #a0a0a0;
+    }
+
+    .theme-preview-light .preview-heading {
+      color: #4a4a4a;
+    }
+
+    .theme-preview-dark .preview-dot {
+      color: #32e622;
+    }
+
+    .theme-preview-light .preview-dot {
+      color: #00550e;
+    }
+
+    .theme-preview h3 {
+      margin: 0 0 7px;
+      font-size: 1.05rem;
+    }
+
+    .theme-preview p {
+      margin: 0 0 17px;
+      color: #a0a0a0;
+      font-size: 0.84rem;
+    }
+
+    .theme-preview-light p {
+      color: #4a4a4a;
+    }
+
+    .theme-preview a {
+      background: #32e622;
+      color: #121212;
+    }
+
+    .accessibility-list {
+      display: grid;
+      gap: 0;
+      margin: 0;
+      padding: 0;
+      border-top: 1px solid var(--border-color);
+      list-style: none;
+    }
+
+    .accessibility-list li {
+      padding: 13px 0;
+      border-bottom: 1px solid var(--border-color);
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+    }
+
+    .accessibility-list strong {
+      color: var(--text-primary);
+    }
+
+    @media (max-width: 900px) {
+      .ds-page {
+        grid-template-columns: 1fr;
+        gap: 28px;
+        width: min(100% - 32px, 760px);
+        padding: 34px 0 72px;
+      }
+
+      .ds-index {
+        position: static;
+        padding: 0 0 14px;
+        border-bottom: 1px solid var(--border-color);
+      }
+
+      .ds-index nav {
+        display: flex;
+        gap: 4px;
+        min-width: 0;
+        max-width: 100%;
+        overflow-x: auto;
+        padding: 2px 2px 8px;
+        scrollbar-color: var(--border-color) transparent;
+      }
+
+      .ds-index a {
+        flex: 0 0 auto;
+        border: 1px solid var(--border-color);
+        font-size: 0.8rem;
+      }
+
+      .token-row {
+        grid-template-columns: 32px minmax(130px, 1fr) minmax(90px, 0.8fr) auto;
+        gap: 9px;
+      }
+    }
+
+    @media (max-width: 620px) {
+      .ds-page {
+        width: calc(100% - 30px);
+        padding-top: 26px;
+      }
+
+      .ds-intro h1 {
+        font-size: 2.5rem;
+      }
+
+      .section-heading {
+        margin-bottom: 17px;
+      }
+
+      .section-heading h2 {
+        font-size: 1.35rem;
+      }
+
+      .token-row {
+        grid-template-columns: 29px minmax(0, 1fr) auto;
+        gap: 9px;
+        padding: 8px 0;
+      }
+
+      .token-role {
+        display: none;
+      }
+
+      .token-name strong {
+        font-size: 0.8rem;
+      }
+
+      .token-name code,
+      .copy-token code {
+        font-size: 0.68rem;
+      }
+
+      .copy-token {
+        min-width: 72px;
+        padding: 4px;
+      }
+
+      .type-row,
+      .scale-columns {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+
+      .type-row {
+        padding: 16px 0;
+      }
+
+      .type-details {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        row-gap: 12px;
+      }
+
+      .component-specimens,
+      .theme-examples {
+        grid-template-columns: 1fr;
+      }
+
+      .component-example {
+        padding: 17px 0;
+      }
+
+      .component-example + .component-example {
+        border-top: 1px solid var(--border-color);
+        border-left: 0;
+      }
+
+      .component-example > p:not(.component-label) {
+        min-height: 0;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .ds-page,
+      .ds-page * {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+
+  <script>
+    const feedback = document.querySelector<HTMLElement>("#copy-feedback");
+
+    if (!feedback) {
+      throw new Error("O Design System não encontrou a região de confirmação de cópia.");
+    }
+
+    document.addEventListener("click", async (event) => {
+      if (!(event.target instanceof Element)) return;
+
+      const button = event.target.closest<HTMLButtonElement>("[data-copy-value]");
+      if (!button) return;
+
+      const value = button.dataset.copyValue;
+      if (!value) {
+        feedback.textContent = "Este token não tem um valor disponível para copiar.";
+        return;
+      }
+
+      try {
+        await navigator.clipboard.writeText(value);
+        feedback.textContent = `${value} copiado para a área de transferência.`;
+      } catch (error) {
+        console.error("Não foi possível copiar o valor do token:", error);
+        feedback.textContent = "Não foi possível copiar. Selecione o valor e copie manualmente.";
+      }
+    });
+  </script>
+</Layout>

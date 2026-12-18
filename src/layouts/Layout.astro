@@ -34,7 +34,9 @@ try {
     <slot name="head" />    
 </head>
 <body>
-    <button class="theme-toggle" id="theme-btn" title="Alternar tema">🌓</button>
+    <button class="theme-toggle" id="theme-btn" type="button" aria-label="Alternar tema" title="Alternar tema">
+      <span class="material-symbols-outlined" aria-hidden="true">light_mode</span>
+    </button>
     <header>
       <a href={`${base}`} class="logo-wrapper" aria-label="Sampa 4u Home">
         <Fragment set:html={logoSvgContent} />
@@ -60,6 +62,7 @@ try {
           filter: drop-shadow(0 0 10px var(--accent));
           transform: scale(1.02);
         }
+
       </style>
 
         <button id="backToTop"><span class="material-symbols-outlined">arrow_upward</span></button>
@@ -93,6 +96,7 @@ try {
       <a href={`${base}versao`}>Versões de Desenvolvimento e Licença</a>
       <a href={`${base}fonte_dados`}>Fonte de Informação · Dados Abertos</a>
       <a href={`${base}desenvolvimento`}>Desenvolvimento e Transparência</a>
+      <a href={`${base}design-system`}>Design System</a>
       <a href={`${base}termos-e-privacidade`}>Termos de Uso & Privacidade</a>      
     </div>
     <div class="footer-badges">
