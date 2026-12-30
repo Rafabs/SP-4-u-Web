@@ -10,6 +10,22 @@ export interface GTFSHistoryEntry {
 
 // DADOS
 export const historyData_SPTrans: GTFSHistoryEntry[] = [
+  { 
+    data: "30/12/2026",
+    tipo: "❌ Remoção",
+    linha: "476G/21",
+    cor: "006341",
+    rota: "Jd. Elba - Ipiranga",
+    recente: true,
+  }, 
+  { 
+    data: "30/12/2026",
+    tipo: "❌ Remoção",
+    linha: "3901/10",
+    cor: "FFD100",
+    rota: "Jd. Danfer - Metrô Penha",
+    recente: true,
+  }, 
   {
     data: "27/11/2026",
     tipo: "🆕 Inclusão",
