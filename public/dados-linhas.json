@@ -795,7 +795,7 @@
         "nomeSecundario": null,
         "destaqueSecundario": false,
         "acesso_livre": false,        
-        "tag": "XYZ",
+        "tag": "BRA",
         "conexoes": []
       },
       {
@@ -803,7 +803,7 @@
         "nomeSecundario": null,
         "destaqueSecundario": false,
         "acesso_livre": false,        
-        "tag": "XYZ",
+        "tag": "MTL",
         "conexoes": []
       },
       {
@@ -811,7 +811,7 @@
         "nomeSecundario": "Hospital Vila Penteado",
         "destaqueSecundario": false,
         "acesso_livre": false,        
-        "tag": "ITB",
+        "tag": "IHP",
         "conexoes": []
       },
       {
@@ -819,7 +819,7 @@
         "nomeSecundario": null,
         "destaqueSecundario": false,
         "acesso_livre": false,        
-        "tag": "JPI",
+        "tag": "JOP",
         "conexoes": []
       },
       {
@@ -827,7 +827,7 @@
         "nomeSecundario": null,
         "destaqueSecundario": false,
         "acesso_livre": false,        
-        "tag": "FRE",
+        "tag": "FGO",
         "conexoes": []
       },
       {
@@ -835,7 +835,7 @@
         "nomeSecundario": null,
         "destaqueSecundario": false,
         "acesso_livre": false,        
-        "tag": "STM",
+        "tag": "SMA",
         "conexoes": []
       },
       {
@@ -843,7 +843,7 @@
         "nomeSecundario": null,
         "destaqueSecundario": false,
         "acesso_livre": false,        
-        "tag": "ABR",
+        "tag": "AGB",
         "conexoes": [{ "linha": "L07", "cor": "#CA016B", "operadora": "TIC TRENS", "nome-linha": "Linha 7 - Rubi" }]
       },
       {
@@ -851,7 +851,7 @@
         "nomeSecundario": "Pompeia",
         "destaqueSecundario": true,
         "acesso_livre": false,     
-        "tag": "XYZ",
+        "tag": "SEP",
         "conexoes": []
       },
       {
@@ -859,7 +859,7 @@
         "nomeSecundario": null,
         "destaqueSecundario": false,
         "acesso_livre": false,        
-        "tag": "XYZ",
+        "tag": "PDZ",
         "conexoes": []
       },
       {
@@ -867,7 +867,7 @@
         "nomeSecundario": "Cardoso de Almeida",
         "destaqueSecundario": true,
         "acesso_livre": false,     
-        "tag": "XYZ",
+        "tag": "PUC",
         "conexoes": []
       },
       {
@@ -875,7 +875,7 @@
         "nomeSecundario": "Pacaembu",
         "destaqueSecundario": true,
         "acesso_livre": false,     
-        "tag": "XYZ",
+        "tag": "FAP",
         "conexoes": []
       },
       {
@@ -883,7 +883,7 @@
         "nomeSecundario": "Mackenzie",
         "destaqueSecundario": false,
         "acesso_livre": false,        
-        "tag": "HIG",
+        "tag": "HMK",
         "conexoes": [
           { "linha": "L04", "cor": "#FFF000", "operadora": "MOTIVA" , "nome-linha": "Linha 4 - Amarela"}
         ]
@@ -893,7 +893,7 @@
         "nomeSecundario": "Saracura",
         "destaqueSecundario": false,
         "acesso_livre": false,        
-        "tag": "XYZ",
+        "tag": "BIS",
         "conexoes": []
       },
       {
@@ -901,7 +901,7 @@
         "nomeSecundario": null,
         "destaqueSecundario": false,
         "acesso_livre": false,        
-        "tag": "XYZ",
+        "tag": "BVT",
         "conexoes": []
       },
       {
@@ -909,7 +909,7 @@
         "nomeSecundario": null,
         "destaqueSecundario": false,
         "acesso_livre": false,        
-        "tag": "JQM",
+        "tag": "SJO",
         "conexoes": [{ "linha": "L01", "cor": "#0455A1", "operadora": "METRÔ" , "nome-linha": "Linha 1 - Azul" }]
       }
     ]
